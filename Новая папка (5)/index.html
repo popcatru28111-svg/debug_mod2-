@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>World of Chaotic Blocks - Bug Report</title>
+    <link rel="icon" href="assets/icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="intro" aria-labelledby="page-title">
+        <img class="mod-icon" src="assets/icon.png" alt="World of Chaotic Blocks icon" />
+        <div>
+          <p class="eyebrow">World of Chaotic Blocks</p>
+          <h1 id="page-title">Bug Report</h1>
+          <p class="lead">
+            Report crashes, broken world generation, missing blocks, freezes, or other issues with the mod.
+            Fill in as much as you can so the problem can be reproduced faster.
+          </p>
+        </div>
+      </section>
+
+      <section class="notice" aria-label="Important note">
+        <strong>Before sending:</strong>
+        please test with the latest version of the mod and include your `latest.log` or crash report when possible.
+      </section>
+
+      <form id="reportForm" class="report-form">
+        <div class="grid two">
+          <label>
+            Your name
+            <input name="name" autocomplete="name" placeholder="Player name or nickname" />
+          </label>
+
+          <label>
+            Contact
+            <input name="contact" autocomplete="email" placeholder="Email, Discord, or Modrinth username" />
+          </label>
+        </div>
+
+        <div class="grid three">
+          <label>
+            Mod version
+            <input name="modVersion" value="1.0.0" />
+          </label>
+
+          <label>
+            Minecraft version
+            <input name="minecraftVersion" value="1.20.1" />
+          </label>
+
+          <label>
+            Loader
+            <input name="loader" value="Forge" />
+          </label>
+        </div>
+
+        <label>
+          Issue type
+          <select name="issueType">
+            <option>Crash</option>
+            <option>World generation issue</option>
+            <option>Freeze or lag</option>
+            <option>Wrong block spawning</option>
+            <option>Compatibility issue</option>
+            <option>Other</option>
+          </select>
+        </label>
+
+        <label>
+          Short title
+          <input name="title" required placeholder="Example: World freezes when creating Block Chaos world" />
+        </label>
+
+        <label>
+          What happened?
+          <textarea name="description" required placeholder="Describe the issue clearly. What did you expect, and what happened instead?"></textarea>
+        </label>
+
+        <label>
+          Steps to reproduce
+          <textarea name="steps" placeholder="1. Create a new world\n2. Select World of Chaotic Blocks\n3. ..."></textarea>
+        </label>
+
+        <label>
+          Installed mods or modpack
+          <textarea name="mods" placeholder="Paste a mod list, modpack name, or mention important mods like Mekanism, Create, Immersive Engineering..."></textarea>
+        </label>
+
+        <label>
+          Log or crash report
+          <textarea name="log" placeholder="Paste latest.log, crash report, or the most important error lines. You can also attach the file when sending the email."></textarea>
+        </label>
+
+        <div class="actions">
+          <button class="primary" type="submit">Create Report</button>
+          <button type="button" id="copyButton">Copy Report</button>
+          <button type="button" id="emailButton">Open Email</button>
+        </div>
+      </form>
+
+      <section class="output" aria-labelledby="output-title">
+        <h2 id="output-title">Generated report</h2>
+        <textarea id="reportOutput" readonly placeholder="Your formatted report will appear here."></textarea>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
